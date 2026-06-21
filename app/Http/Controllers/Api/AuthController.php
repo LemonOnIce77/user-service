@@ -23,6 +23,8 @@ class AuthController extends Controller
             'password' => Hash::make($request->password)
         ]);
 
+        \App\Jobs\TestRabbitJob::dispatch($user->toArray())->onQueue('user_created_queue');
+
         return response()->json([
             'message' => 'Register Success',
             'data' => $user
